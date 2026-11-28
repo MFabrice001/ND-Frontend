@@ -38,7 +38,7 @@ const Home = () => {
               <span>FUTURE</span>
             </h1>
             <p className="hero-subtitle">
-              Precision-engineered infrastructure and world-class architectural solutions, crafted for the heart of Africa.
+              Precision-engineered Construction, infrastructure and world-class architectural solutions, crafted for the heart of Africa.
             </p>
             <div className="hero-buttons">
               <button className="btn btn-primary" onClick={() => navigate('/about')}>READ MORE</button>
@@ -46,7 +46,7 @@ const Home = () => {
               <button className="btn btn-outline" onClick={() => navigate('/contact')}>CONTACT US</button>
             </div>
           </div>
-          
+
           <div className="hero-stats-banner">
             <div className="stat-item">
               <h3 className="highlight">6+</h3>
@@ -59,7 +59,7 @@ const Home = () => {
             </div>
           </div>
         </div>
-        
+
         {/* Wavy SVG shape divider matching the Kolla design */}
         <div className="wave-container">
           <svg
