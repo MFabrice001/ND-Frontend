@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getImageUrl, getFallbackImage } from '../utils/imageUrl';
 import { Images, ChevronLeft, ChevronRight, Play } from 'lucide-react';
@@ -10,6 +10,8 @@ const LandmarksSection = () => {
   const [activeFilter, setActiveFilter] = useState('All Projects');
   const [pageIndex, setPageIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
+  const autoPageRef = useRef(null);
+  const directionRef = useRef(1); // 1 = forward, -1 = backward
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/public/projects`)
@@ -54,6 +56,22 @@ const LandmarksSection = () => {
     setShowAll(false);
     setPageIndex(prev => (prev === totalPages - 1 ? 0 : prev + 1));
   };
+
+  // Auto-cycle pages so hidden projects are hinted (pauses on hover)
+  const [isHovered, setIsHovered] = useState(false);
+
+  useEffect(() => {
+    if (showAll || totalPages <= 1 || isHovered) return;
+    autoPageRef.current = setInterval(() => {
+      setPageIndex(prev => {
+        const nextForward = prev + directionRef.current;
+        if (nextForward >= totalPages) { directionRef.current = -1; return prev - 1; }
+        if (nextForward < 0) { directionRef.current = 1; return prev + 1; }
+        return nextForward;
+      });
+    }, 3000);
+    return () => clearInterval(autoPageRef.current);
+  }, [totalPages, showAll, isHovered]);
 
   const handleProjectClick = (projectId) => {
     navigate(`/project/${projectId}`);
@@ -306,7 +324,11 @@ const LandmarksSection = () => {
             No projects available in this category.
           </div>
         ) : (
-          <div className="landmarks-grid">
+          <div
+            className="landmarks-grid"
+            onMouseEnter={() => setIsHovered(true)}
+            onMouseLeave={() => setIsHovered(false)}
+          >
             {displayedProjects.map(project => {
               const projectImages = project.imageUrls && project.imageUrls.length > 0
                 ? project.imageUrls
@@ -407,6 +429,29 @@ const LandmarksSection = () => {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {/* Page dots indicator — visible when not showing all */}
+        {filteredProjects.length > pageSize && !showAll && totalPages > 1 && (
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '2rem' }}>
+            {Array.from({ length: totalPages }).map((_, i) => (
+              <button
+                key={i}
+                onClick={() => { setPageIndex(i); setShowAll(false); }}
+                style={{
+                  width: i === safePageIndex ? '24px' : '10px',
+                  height: '10px',
+                  borderRadius: '5px',
+                  border: 'none',
+                  background: i === safePageIndex ? '#0284C7' : '#CBD5E1',
+                  cursor: 'pointer',
+                  padding: 0,
+                  transition: 'width 0.3s ease, background 0.3s ease',
+                }}
+                aria-label={`Go to page ${i + 1}`}
+              />
+            ))}
           </div>
         )}
 

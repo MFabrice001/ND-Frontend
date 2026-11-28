@@ -1,9 +1,15 @@
 import { getImageUrl, getFallbackImage } from '../utils/imageUrl';
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const VisionariesSection = () => {
   const [teamMembers, setTeamMembers] = useState([]);
   const [loading, setLoading] = useState(true);
+  const scrollRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const autoScrollRef = useRef(null);
+  const directionRef = useRef(1);
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/public/team-members`)
@@ -20,6 +26,65 @@ const VisionariesSection = () => {
         setLoading(false);
       });
   }, []);
+
+  const updateButtons = useCallback(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
+  }, []);
+
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+    updateButtons();
+    el.addEventListener('scroll', updateButtons);
+    window.addEventListener('resize', updateButtons);
+    return () => {
+      el.removeEventListener('scroll', updateButtons);
+      window.removeEventListener('resize', updateButtons);
+    };
+  }, [teamMembers, updateButtons]);
+
+  // Auto-scroll drift left↔right to hint hidden cards
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el) return;
+
+    const startAuto = () => {
+      autoScrollRef.current = setInterval(() => {
+        const max = el.scrollWidth - el.clientWidth;
+        if (max <= 0) return;
+        el.scrollLeft += directionRef.current * 1.0;
+        if (el.scrollLeft >= max - 2) directionRef.current = -1;
+        if (el.scrollLeft <= 2) directionRef.current = 1;
+      }, 20);
+    };
+
+    const stopAuto = () => {
+      if (autoScrollRef.current) clearInterval(autoScrollRef.current);
+    };
+
+    const initTimer = setTimeout(startAuto, 1500);
+    el.addEventListener('mouseenter', stopAuto);
+    el.addEventListener('touchstart', stopAuto, { passive: true });
+    el.addEventListener('mouseleave', startAuto);
+
+    return () => {
+      clearTimeout(initTimer);
+      stopAuto();
+      el.removeEventListener('mouseenter', stopAuto);
+      el.removeEventListener('touchstart', stopAuto);
+      el.removeEventListener('mouseleave', startAuto);
+    };
+  }, [teamMembers]);
+
+  const scrollBy = (dir) => {
+    const el = scrollRef.current;
+    if (!el) return;
+    if (autoScrollRef.current) clearInterval(autoScrollRef.current);
+    el.scrollBy({ left: dir * 400, behavior: 'smooth' });
+  };
 
   return (
     <section style={{ backgroundColor: '#1E293B', padding: '5rem 5%' }}>
@@ -38,8 +103,9 @@ const VisionariesSection = () => {
           box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
           transition: transform 0.3s ease, box-shadow 0.3s ease;
           border: 1px solid #334155;
-          width: 100%;
+          min-width: 300px;
           max-width: 360px;
+          flex-shrink: 0;
           border-radius: 16px;
           overflow: hidden;
         }
@@ -107,42 +173,97 @@ const VisionariesSection = () => {
           line-height: 1.6;
           margin: 0;
         }
+        .vis-nav-btn {
+          position: absolute;
+          top: 50%;
+          transform: translateY(-50%);
+          z-index: 10;
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          border: 2px solid rgba(255,255,255,0.3);
+          background: rgba(0,0,0,0.5);
+          color: #fff;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          transition: background 0.2s, opacity 0.2s;
+          opacity: 0.8;
+        }
+        .vis-nav-btn:hover {
+          background: rgba(0,0,0,0.85);
+          opacity: 1;
+        }
+        .vis-nav-btn:disabled {
+          opacity: 0.2;
+          cursor: default;
+        }
+        .vis-scroll-wrapper {
+          position: relative;
+          overflow: hidden;
+        }
+        .vis-scroll-inner::-webkit-scrollbar { display: none; }
+        .vis-scroll-inner {
+          display: flex;
+          gap: 2.5rem;
+          overflow-x: auto;
+          scroll-snap-type: x mandatory;
+          scrollbar-width: none;
+          padding: 0.5rem 60px 1rem;
+          box-sizing: border-box;
+        }
       `}</style>
 
       {loading ? (
         <div style={{ textAlign: 'center', padding: '2rem', color: '#6B7280' }}>Loading team members...</div>
       ) : (
-        <div style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: '2.5rem',
-          maxWidth: '1200px',
-          margin: '0 auto'
-        }}>
-          {teamMembers.map(member => (
-            <div key={member.id} className="screenshot-card">
-              <div className="screenshot-image-wrapper">
-                <img 
-                  src={member.imageUrl ? getImageUrl(member.imageUrl) : getFallbackImage()} 
-                  alt={member.name} 
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = getFallbackImage();
-                  }}
-                />
+        <div className="vis-scroll-wrapper" style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <button
+            className="vis-nav-btn"
+            style={{ left: '8px' }}
+            onClick={() => scrollBy(-1)}
+            disabled={!canScrollLeft}
+            aria-label="Previous team members"
+          >
+            <ChevronLeft size={22} />
+          </button>
+
+          <div ref={scrollRef} className="vis-scroll-inner">
+            {teamMembers.map(member => (
+              <div key={member.id} className="screenshot-card" style={{ scrollSnapAlign: 'start' }}>
+                <div className="screenshot-image-wrapper">
+                  <img 
+                    src={member.imageUrl ? getImageUrl(member.imageUrl) : getFallbackImage()} 
+                    alt={member.name} 
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = getFallbackImage();
+                    }}
+                  />
+                </div>
+                <div className="screenshot-text-wrapper">
+                  <h4 className="screenshot-name">{member.name}</h4>
+                  {member.role && <p className="screenshot-role">{member.role}</p>}
+                  {member.quote && (
+                    <div className="screenshot-quote-box">
+                      <p className="screenshot-quote">"{member.quote}"</p>
+                    </div>
+                  )}
+                </div>
               </div>
-              <div className="screenshot-text-wrapper">
-                <h4 className="screenshot-name">{member.name}</h4>
-                {member.role && <p className="screenshot-role">{member.role}</p>}
-                {member.quote && (
-                  <div className="screenshot-quote-box">
-                    <p className="screenshot-quote">"{member.quote}"</p>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          <button
+            className="vis-nav-btn"
+            style={{ right: '8px' }}
+            onClick={() => scrollBy(1)}
+            disabled={!canScrollRight}
+            aria-label="Next team members"
+          >
+            <ChevronRight size={22} />
+          </button>
         </div>
       )}
     </section>
