@@ -38,7 +38,7 @@ const Home = () => {
               <span>FUTURE</span>
             </h1>
             <p className="hero-subtitle">
-              From architectural design to precision construction and infrastructure delivery building tomorrow across the heart of Africa.
+              From architectural design to precision construction and infrastructure delivery, building tomorrow across the heart of Africa.
             </p>
             <div className="hero-buttons">
               <button className="btn btn-primary" onClick={() => navigate('/about')}>READ MORE</button>
