@@ -292,6 +292,21 @@ const ProjectDetails = () => {
             Project Overview & Scope
           </h3>
 
+          {/* Optional Project Video Player — shown before description */}
+          {project.videoUrl && (
+            <div style={{ marginBottom: '2.5rem', background: '#F8FAFC', padding: '1.5rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
+              <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0F172A', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+                <Play size={18} color="#0284C7" /> Project Video Tour
+              </h4>
+              <video 
+                src={getImageUrl(project.videoUrl)} 
+                controls 
+                style={{ width: '100%', maxHeight: '480px', borderRadius: '8px', background: '#000000' }} 
+              />
+            </div>
+          )}
+
+          {/* Description comes after the video */}
           <div 
             style={{ 
               fontSize: '1.08rem', 
@@ -303,20 +318,6 @@ const ProjectDetails = () => {
           >
             {project.description || 'Comprehensive structural details, scope of work, and project highlights.'}
           </div>
-
-          {/* Optional Project Video Player */}
-          {project.videoUrl && (
-            <div style={{ marginBottom: '3.5rem', background: '#F8FAFC', padding: '1.5rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
-              <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0F172A', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Play size={18} color="#0284C7" /> Project Video Tour
-              </h4>
-              <video 
-                src={getImageUrl(project.videoUrl)} 
-                controls 
-                style={{ width: '100%', maxHeight: '480px', borderRadius: '8px', background: '#000000' }} 
-              />
-            </div>
-          )}
 
           {/* Bottom Call to Action and Back Link */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.5rem', borderTop: '1px solid #E5E7EB', paddingTop: '2rem' }}>
