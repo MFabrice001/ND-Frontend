@@ -1,15 +1,13 @@
-import React, { useRef, useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import defaultImg from '../images/co image.jpg';
 import { getImageUrl } from '../utils/imageUrl';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+const PAGE_SIZE = 3;
+
 const ExcellenceSection = () => {
-  const scrollContainerRef = useRef(null);
   const [servicesData, setServicesData] = useState([]);
-  const [canScrollLeft, setCanScrollLeft] = useState(false);
-  const [canScrollRight, setCanScrollRight] = useState(false);
-  const autoScrollRef = useRef(null);
-  const directionRef = useRef(1); // 1 = right, -1 = left
+  const [pageIndex, setPageIndex] = useState(0);
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/public/services`)
@@ -25,72 +23,22 @@ const ExcellenceSection = () => {
           setServicesData(mapped);
         }
       })
-      .catch(err => console.error("Failed to fetch services:", err));
+      .catch(err => console.error('Failed to fetch services:', err));
   }, []);
 
-  const updateScrollButtons = useCallback(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    setCanScrollLeft(el.scrollLeft > 4);
-    setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 4);
-  }, []);
+  const totalPages = Math.max(1, Math.ceil(servicesData.length / PAGE_SIZE));
+  const safePage = Math.min(pageIndex, totalPages - 1);
+  const visibleServices = servicesData.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
 
-  useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    updateScrollButtons();
-    el.addEventListener('scroll', updateScrollButtons);
-    window.addEventListener('resize', updateScrollButtons);
-    return () => {
-      el.removeEventListener('scroll', updateScrollButtons);
-      window.removeEventListener('resize', updateScrollButtons);
-    };
-  }, [servicesData, updateScrollButtons]);
+  const canPrev = safePage > 0;
+  const canNext = safePage < totalPages - 1;
 
-  // Auto-scroll: gently drift left↔right so hidden cards are hinted
-  useEffect(() => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-
-    const startAutoScroll = () => {
-      autoScrollRef.current = setInterval(() => {
-        const maxScroll = el.scrollWidth - el.clientWidth;
-        if (maxScroll <= 0) return;
-        el.scrollLeft += directionRef.current * 1.2;
-        if (el.scrollLeft >= maxScroll - 2) directionRef.current = -1;
-        if (el.scrollLeft <= 2) directionRef.current = 1;
-      }, 20);
-    };
-
-    const stopAutoScroll = () => {
-      if (autoScrollRef.current) clearInterval(autoScrollRef.current);
-    };
-
-    // Start after a short delay
-    const initTimer = setTimeout(startAutoScroll, 1200);
-
-    el.addEventListener('mouseenter', stopAutoScroll);
-    el.addEventListener('touchstart', stopAutoScroll, { passive: true });
-    el.addEventListener('mouseleave', startAutoScroll);
-
-    return () => {
-      clearTimeout(initTimer);
-      stopAutoScroll();
-      el.removeEventListener('mouseenter', stopAutoScroll);
-      el.removeEventListener('touchstart', stopAutoScroll);
-      el.removeEventListener('mouseleave', startAutoScroll);
-    };
-  }, [servicesData]);
-
-  const scrollBy = (dir) => {
-    const el = scrollContainerRef.current;
-    if (!el) return;
-    if (autoScrollRef.current) clearInterval(autoScrollRef.current);
-    el.scrollBy({ left: dir * 420, behavior: 'smooth' });
-  };
+  const handlePrev = () => setPageIndex(p => Math.max(0, p - 1));
+  const handleNext = () => setPageIndex(p => Math.min(totalPages - 1, p + 1));
 
   return (
-    <section style={{ padding: '4rem 5%', backgroundColor: '#1E293B', overflow: 'hidden' }}>
+    <section style={{ padding: '4rem 5%', backgroundColor: '#1E293B' }}>
+      {/* Header */}
       <div style={{ marginBottom: '2rem', textAlign: 'center' }}>
         <h2 style={{
           color: 'var(--color-primary)',
@@ -107,26 +55,22 @@ const ExcellenceSection = () => {
         </p>
       </div>
 
-      {/* CSS for Hover Animations */}
       <style>{`
-        .hide-scrollbar::-webkit-scrollbar { 
-          display: none; 
-        }
         .service-card {
           position: relative;
-          min-width: 400px;
+          flex: 1 1 0;
+          min-width: 0;
           height: 420px;
-          scroll-snap-align: start;
           border-radius: 12px;
           overflow: hidden;
           cursor: pointer;
-          flex-shrink: 0;
         }
         .service-card img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           transition: transform 0.5s ease;
+          display: block;
         }
         .service-card:hover img {
           transform: scale(1.08);
@@ -150,7 +94,7 @@ const ExcellenceSection = () => {
           color: #E2E8F0;
           font-size: 0.95rem;
           line-height: 1.6;
-          margin: 0.6rem 0 0 0;
+          margin: 0;
           display: block;
           opacity: 0;
           max-height: 0;
@@ -163,12 +107,8 @@ const ExcellenceSection = () => {
           margin-top: 0.6rem;
         }
         .svc-nav-btn {
-          position: absolute;
-          top: 50%;
-          transform: translateY(-50%);
-          z-index: 10;
-          width: 44px;
-          height: 44px;
+          width: 46px;
+          height: 46px;
           border-radius: 50%;
           border: 2px solid rgba(255,255,255,0.4);
           background: rgba(0,0,0,0.55);
@@ -177,65 +117,63 @@ const ExcellenceSection = () => {
           align-items: center;
           justify-content: center;
           cursor: pointer;
+          flex-shrink: 0;
           transition: background 0.2s, border-color 0.2s, opacity 0.2s;
-          opacity: 0.85;
         }
-        .svc-nav-btn:hover {
+        .svc-nav-btn:hover:not(:disabled) {
           background: rgba(0,0,0,0.85);
           border-color: rgba(255,255,255,0.8);
-          opacity: 1;
         }
         .svc-nav-btn:disabled {
-          opacity: 0.2;
+          opacity: 0.25;
           cursor: default;
         }
-        .svc-scroll-wrapper {
-          position: relative;
+        .svc-cards-row {
+          display: flex;
+          gap: 1.5rem;
+          align-items: stretch;
+        }
+        .svc-controls-row {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
         }
       `}</style>
 
-      {/* Scroll wrapper with absolute nav buttons */}
-      <div className="svc-scroll-wrapper">
+      {/* Controls + Cards row */}
+      <div className="svc-controls-row">
         <button
           className="svc-nav-btn"
-          style={{ left: '8px' }}
-          onClick={() => scrollBy(-1)}
-          disabled={!canScrollLeft}
+          onClick={handlePrev}
+          disabled={!canPrev}
           aria-label="Previous services"
         >
           <ChevronLeft size={22} />
         </button>
 
-        <div
-          ref={scrollContainerRef}
-          style={{
-            display: 'flex',
-            gap: '2rem',
-            overflowX: 'auto',
-            scrollSnapType: 'x mandatory',
-            scrollbarWidth: 'none',
-            msOverflowStyle: 'none',
-            padding: '0 56px',
-          }}
-          className="hide-scrollbar"
-        >
-          {servicesData.map(service => (
+        <div className="svc-cards-row" style={{ flex: 1 }}>
+          {visibleServices.map(service => (
             <div key={service.id} className="service-card">
-              <img 
-                src={service.image} 
-                alt={service.title} 
+              <img
+                src={service.image}
+                alt={service.title}
                 onError={(e) => {
                   e.currentTarget.onerror = null;
                   e.currentTarget.src = defaultImg;
                 }}
               />
               <div className="service-card-overlay">
-                <h3 style={{ color: 'var(--color-primary)', fontSize: '1.4rem', fontWeight: '800', textTransform: 'uppercase', margin: 0, textShadow: '1px 1px 3px rgba(0,0,0,0.8)' }}>
+                <h3 style={{
+                  color: 'var(--color-primary)',
+                  fontSize: '1.4rem',
+                  fontWeight: '800',
+                  textTransform: 'uppercase',
+                  margin: 0,
+                  textShadow: '1px 1px 3px rgba(0,0,0,0.8)'
+                }}>
                   {service.title}
                 </h3>
-                <p className="service-card-desc">
-                  {service.description}
-                </p>
+                <p className="service-card-desc">{service.description}</p>
               </div>
             </div>
           ))}
@@ -243,14 +181,36 @@ const ExcellenceSection = () => {
 
         <button
           className="svc-nav-btn"
-          style={{ right: '8px' }}
-          onClick={() => scrollBy(1)}
-          disabled={!canScrollRight}
+          onClick={handleNext}
+          disabled={!canNext}
           aria-label="Next services"
         >
           <ChevronRight size={22} />
         </button>
       </div>
+
+      {/* Page dots */}
+      {totalPages > 1 && (
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '1.5rem' }}>
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setPageIndex(i)}
+              aria-label={`Go to page ${i + 1}`}
+              style={{
+                width: i === safePage ? '24px' : '10px',
+                height: '10px',
+                borderRadius: '5px',
+                border: 'none',
+                background: i === safePage ? 'var(--color-primary, #D97706)' : 'rgba(255,255,255,0.3)',
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'width 0.3s ease, background 0.3s ease',
+              }}
+            />
+          ))}
+        </div>
+      )}
     </section>
   );
 };
