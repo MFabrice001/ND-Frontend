@@ -147,40 +147,43 @@ const Login = () => {
     <div style={{
       minHeight: '100vh',
       display: 'flex',
+      flexDirection: 'column',
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: '#09090e',
       color: '#f1f5f9',
-      padding: '2rem'
+      padding: '1.5rem'
     }}>
       
       {/* Awesome Return to Homepage Button */}
-      <button 
-        onClick={() => navigate('/')} 
-        style={{
-          position: 'absolute', top: '2rem', left: '2rem',
-          background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border)',
-          color: 'var(--text-secondary)', padding: '0.75rem 1.5rem', borderRadius: '999px',
-          display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer',
-          fontWeight: '500', transition: 'all 0.3s ease', backdropFilter: 'blur(10px)'
-        }}
-        onMouseOver={e => {
-          e.currentTarget.style.background = 'var(--color-primary)';
-          e.currentTarget.style.color = '#fff';
-          e.currentTarget.style.borderColor = 'var(--color-primary)';
-        }}
-        onMouseOut={e => {
-          e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
-          e.currentTarget.style.color = 'var(--text-secondary)';
-          e.currentTarget.style.borderColor = 'var(--border)';
-        }}
-      >
-        <ArrowLeft size={18} /> Return to Homepage
-      </button>
+      <div style={{ width: '100%', maxWidth: '440px', marginBottom: '1.25rem' }}>
+        <button 
+          onClick={() => navigate('/')} 
+          style={{
+            background: 'rgba(255, 255, 255, 0.05)', border: '1px solid var(--border)',
+            color: 'var(--text-secondary)', padding: '0.65rem 1.25rem', borderRadius: '999px',
+            display: 'inline-flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer',
+            fontWeight: '500', transition: 'all 0.3s ease', backdropFilter: 'blur(10px)',
+            fontSize: '0.9rem'
+          }}
+          onMouseOver={e => {
+            e.currentTarget.style.background = 'var(--color-primary)';
+            e.currentTarget.style.color = '#fff';
+            e.currentTarget.style.borderColor = 'var(--color-primary)';
+          }}
+          onMouseOut={e => {
+            e.currentTarget.style.background = 'rgba(255, 255, 255, 0.05)';
+            e.currentTarget.style.color = 'var(--text-secondary)';
+            e.currentTarget.style.borderColor = 'var(--border)';
+          }}
+        >
+          <ArrowLeft size={18} /> Return to Homepage
+        </button>
+      </div>
 
       <div style={{
         width: '100%', maxWidth: '440px',
-        background: '#0f0f17', padding: '2.5rem',
+        background: '#0f0f17', padding: 'clamp(1.5rem, 5vw, 2.5rem)',
         borderRadius: '16px', border: '1px solid #1e1e2e',
         boxShadow: '0 20px 40px rgba(0,0,0,0.4)',
         position: 'relative',

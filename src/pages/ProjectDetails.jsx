@@ -107,7 +107,7 @@ const ProjectDetails = () => {
       </div>
 
       {/* Main Content Container */}
-      <article style={{ maxWidth: '1080px', margin: '0 auto', padding: '3.5rem 1.5rem 5rem' }}>
+      <article style={{ maxWidth: '1080px', margin: '0 auto', padding: 'clamp(2rem, 5vw, 3.5rem) 5% 4rem' }}>
         {/* Huge Bold Title matching Screenshot 3 */}
         <h1 
           style={{ 
@@ -148,7 +148,7 @@ const ProjectDetails = () => {
             position: 'relative', 
             width: '100%', 
             maxHeight: '620px', 
-            height: '520px', 
+            height: 'clamp(240px, 55vw, 520px)', 
             backgroundColor: '#090D16', 
             borderRadius: '8px', 
             overflow: 'hidden',
@@ -294,14 +294,14 @@ const ProjectDetails = () => {
 
           {/* Optional Project Video Player — shown before description */}
           {project.videoUrl && (
-            <div style={{ marginBottom: '2.5rem', background: '#F8FAFC', padding: '1.5rem', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
+            <div style={{ marginBottom: '2.5rem', background: '#F8FAFC', padding: 'clamp(0.75rem, 3vw, 1.5rem)', borderRadius: '12px', border: '1px solid #E2E8F0' }}>
               <h4 style={{ fontSize: '1.15rem', fontWeight: 700, color: '#0F172A', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Play size={18} color="#0284C7" /> Project Video Tour
               </h4>
               <video 
                 src={getImageUrl(project.videoUrl)} 
                 controls 
-                style={{ width: '100%', maxHeight: '480px', borderRadius: '8px', background: '#000000' }} 
+                style={{ width: '100%', maxHeight: 'clamp(220px, 55vw, 480px)', borderRadius: '8px', background: '#000000' }} 
               />
             </div>
           )}
@@ -366,7 +366,7 @@ const ProjectDetails = () => {
               Other Impactful Landmarks
             </h3>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '2rem' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '2rem' }}>
               {relatedProjects.map(rel => {
                 const relImgs = rel.imageUrls && rel.imageUrls.length > 0 ? rel.imageUrls : (rel.imageUrl ? [rel.imageUrl] : []);
                 const relSrc = relImgs.length > 0 ? getImageUrl(relImgs[0]) : getFallbackImage();

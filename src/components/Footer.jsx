@@ -94,7 +94,7 @@ const Footer = () => {
           </ul>
           
           {/* Authentic Real-Look Social Brand Icons */}
-          <div style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', alignItems: 'center' }}>
+          <div className="footer-socials" style={{ display: 'flex', gap: '1rem', marginTop: '1.5rem', alignItems: 'center' }}>
             {/* Instagram: Official Radial Gradient with Camera Glyph */}
             <a 
               href="https://www.instagram.com/ntdbuild_designsolution?stkn=MWJyaHVnODdodzB0aw==" 

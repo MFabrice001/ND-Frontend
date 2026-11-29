@@ -30,16 +30,16 @@ const Services = () => {
         </p>
       </div>
       
-      <div style={{ maxWidth: '1200px', margin: '4rem auto', padding: '0 2rem', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
+      <div style={{ maxWidth: '1200px', margin: 'clamp(2rem, 5vw, 4rem) auto', padding: '0 5%', display: 'flex', flexDirection: 'column', gap: '3rem' }}>
         {loading ? (
           <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>Loading services...</div>
         ) : services.length === 0 ? (
           <div style={{ textAlign: 'center', padding: '2rem', color: '#64748b' }}>No services available at the moment.</div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: '1.5rem' }}>
             {services.map(service => (
-              <div key={service.id} style={{ background: '#f8fafc', padding: '2.5rem', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
-                <h3 style={{ color: 'var(--color-dark)', marginBottom: '1rem', fontSize: '1.5rem' }}>{service.title}</h3>
+              <div key={service.id} style={{ background: '#f8fafc', padding: 'clamp(1.5rem, 4vw, 2.5rem)', borderRadius: '16px', border: '1px solid #e2e8f0' }}>
+                <h3 style={{ color: 'var(--color-dark)', marginBottom: '1rem', fontSize: 'clamp(1.2rem, 3vw, 1.5rem)' }}>{service.title}</h3>
                 <p style={{ color: '#475569', lineHeight: '1.6', whiteSpace: 'pre-line' }}>{service.description}</p>
               </div>
             ))}

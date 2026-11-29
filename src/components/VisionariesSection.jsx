@@ -213,6 +213,23 @@ const VisionariesSection = () => {
           padding: 0.5rem 60px 1rem;
           box-sizing: border-box;
         }
+        @media (max-width: 640px) {
+          .vis-scroll-inner {
+            padding: 0.5rem 42px 1rem;
+            gap: 1rem;
+          }
+          .screenshot-card {
+            min-width: calc(100vw - 120px);
+            max-width: 310px;
+          }
+          .screenshot-image-wrapper {
+            height: 260px;
+          }
+          .vis-nav-btn {
+            width: 34px;
+            height: 34px;
+          }
+        }
       `}</style>
 
       {loading ? (

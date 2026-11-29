@@ -115,7 +115,7 @@ const AdminTeam = ({ token }) => {
       {showForm && (
         <div className="premium-admin-card" style={{marginBottom: '2rem'}}>
           <form onSubmit={handleSubmit}>
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', marginBottom: '1rem'}}>
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1rem', marginBottom: '1rem'}}>
               <div>
                 <label style={{display: 'block', marginBottom: '0.4rem', fontWeight: '600', color: '#f1f5f9'}}>Full Name *</label>
                 <input className="login-input" placeholder="e.g. Eng. Fabrice M." value={formData.name} onChange={e => setFormData({...formData, name: e.target.value})} required />

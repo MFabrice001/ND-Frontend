@@ -3,11 +3,23 @@ import defaultImg from '../images/co image.jpg';
 import { getImageUrl } from '../utils/imageUrl';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-const PAGE_SIZE = 3;
+const getPageSize = () => {
+  if (typeof window === 'undefined') return 3;
+  if (window.innerWidth < 640) return 1;
+  if (window.innerWidth < 1024) return 2;
+  return 3;
+};
 
 const ExcellenceSection = () => {
   const [servicesData, setServicesData] = useState([]);
   const [pageIndex, setPageIndex] = useState(0);
+  const [pageSize, setPageSize] = useState(getPageSize);
+
+  useEffect(() => {
+    const onResize = () => setPageSize(getPageSize());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   useEffect(() => {
     fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/public/services`)
@@ -26,9 +38,9 @@ const ExcellenceSection = () => {
       .catch(err => console.error('Failed to fetch services:', err));
   }, []);
 
-  const totalPages = Math.max(1, Math.ceil(servicesData.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(servicesData.length / pageSize));
   const safePage = Math.min(pageIndex, totalPages - 1);
-  const visibleServices = servicesData.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const visibleServices = servicesData.slice(safePage * pageSize, safePage * pageSize + pageSize);
 
   const canPrev = safePage > 0;
   const canNext = safePage < totalPages - 1;
@@ -137,6 +149,24 @@ const ExcellenceSection = () => {
           display: flex;
           align-items: center;
           gap: 1rem;
+        }
+        @media (hover: none), (max-width: 768px) {
+          .service-card {
+            height: 360px;
+          }
+          .service-card-desc {
+            opacity: 1;
+            max-height: 220px;
+            margin-top: 0.5rem;
+            font-size: 0.88rem;
+          }
+          .svc-nav-btn {
+            width: 36px;
+            height: 36px;
+          }
+          .svc-controls-row {
+            gap: 0.5rem;
+          }
         }
       `}</style>
 

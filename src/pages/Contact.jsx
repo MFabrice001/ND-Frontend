@@ -123,7 +123,7 @@ const Contact = () => {
 
           {/* Contact Info Side */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-            <div style={{ background: 'white', borderRadius: '16px', padding: '2.5rem', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
+            <div style={{ background: 'white', borderRadius: '16px', padding: 'clamp(1.5rem, 4vw, 2.5rem)', boxShadow: '0 4px 20px rgba(0,0,0,0.03)' }}>
               <h2 style={{ fontSize: '1.5rem', fontWeight: '700', color: '#0f172a', marginBottom: '2rem' }}>Contact Information</h2>
               
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
@@ -133,9 +133,9 @@ const Contact = () => {
                       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
                     </svg>
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <h3 style={{ fontWeight: '600', color: '#0f172a', marginBottom: '0.25rem' }}>Email</h3>
-                    <a href="mailto:ntdbuilddesignsolution@gmail.com" style={{ color: '#64748b', textDecoration: 'none' }} onMouseOver={e => e.currentTarget.style.color = '#EA4335'} onMouseOut={e => e.currentTarget.style.color = '#64748b'}>ntdbuilddesignsolution@gmail.com</a>
+                    <a href="mailto:ntdbuilddesignsolution@gmail.com" style={{ color: '#64748b', textDecoration: 'none', wordBreak: 'break-word' }} onMouseOver={e => e.currentTarget.style.color = '#EA4335'} onMouseOut={e => e.currentTarget.style.color = '#64748b'}>ntdbuilddesignsolution@gmail.com</a>
                   </div>
                 </div>
 
@@ -177,7 +177,7 @@ const Contact = () => {
               </div>
             </div>
 
-            <div style={{ background: 'var(--color-dark)', borderRadius: '16px', padding: '2.5rem', color: 'white', position: 'relative', overflow: 'hidden' }}>
+            <div style={{ background: 'var(--color-dark)', borderRadius: '16px', padding: 'clamp(1.5rem, 4vw, 2.5rem)', color: 'white', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', top: '-1rem', right: '-1rem', width: '150px', height: '150px', background: 'var(--color-primary)', opacity: 0.1, borderRadius: '50%' }}></div>
               <h2 style={{ fontSize: '1.5rem', fontWeight: '700', marginBottom: '1.5rem', position: 'relative', zIndex: 10 }}>Why choose NTD BUILD?</h2>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', position: 'relative', zIndex: 10 }}>
@@ -200,7 +200,7 @@ const Contact = () => {
       </section>
 
       {/* Map Section */}
-      <section style={{ height: '400px', backgroundColor: '#e2e8f0', width: '100%' }}>
+      <section style={{ height: 'clamp(260px, 45vw, 400px)', backgroundColor: '#e2e8f0', width: '100%' }}>
         <iframe 
           src="https://maps.google.com/maps?q=KG%2018%20Ave,%20Remera,%20Rwanda&t=&z=15&ie=UTF8&iwloc=&output=embed" 
           width="100%" 

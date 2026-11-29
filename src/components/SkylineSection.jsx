@@ -29,10 +29,11 @@ const SkylineSection = () => {
   const navigate = useNavigate();
 
   return (
-    <section id="about-us" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '85vh', backgroundColor: '#FFFFFF' }}>
+    <section id="about-us" className="skyline-section" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', minHeight: '85vh', backgroundColor: '#FFFFFF' }}>
 
       {/* Left Column (White Background with Text) */}
       <motion.div
+        className="skyline-text-col"
         initial="hidden"
         whileInView="visible"
         viewport={{ once: false, amount: 0.2 }}
@@ -59,7 +60,7 @@ const SkylineSection = () => {
           </span>
         </motion.div>
 
-        <motion.h2 variants={fadeInUp} style={{
+        <motion.h2 className="skyline-title" variants={fadeInUp} style={{
           fontSize: '3.5rem',
           fontWeight: '300',
           lineHeight: '1.2',
@@ -100,6 +101,7 @@ const SkylineSection = () => {
 
         {/* Diagonal Stripes Accent matching screenshot */}
         <svg
+          className="skyline-accent-svg"
           viewBox="0 0 100 100"
           preserveAspectRatio="none"
           style={{
@@ -120,7 +122,7 @@ const SkylineSection = () => {
       </motion.div>
 
       {/* Image Column (Shifted to Left) */}
-      <div style={{ order: 1, width: '100%', height: '100%', position: 'relative', paddingTop: '2rem' }}>
+      <div className="skyline-img-col" style={{ order: 1, width: '100%', height: '100%', position: 'relative', paddingTop: '2rem' }}>
         <img
           src={imgStadium}
           alt="Skyline of Modern Rwanda"
@@ -131,11 +133,28 @@ const SkylineSection = () => {
       {/* Mobile Responsiveness */}
       <style>{`
         @media (max-width: 900px) {
-          section[style*="grid-template-columns: 1fr 1fr"] {
+          .skyline-section {
             grid-template-columns: 1fr !important;
+            min-height: auto !important;
+            padding: 0 !important;
           }
-          section[style*="grid-template-columns: 1fr 1fr"] > div:last-child {
-            height: 400px !important;
+          .skyline-img-col {
+            height: 280px !important;
+            padding-top: 0 !important;
+          }
+          .skyline-img-col img {
+            border-top-right-radius: 0 !important;
+          }
+          .skyline-text-col {
+            padding: 2.5rem 5% 4.5rem !important;
+          }
+          .skyline-title {
+            font-size: clamp(1.85rem, 6vw, 2.5rem) !important;
+            margin-bottom: 1.25rem !important;
+          }
+          .skyline-accent-svg {
+            width: 180px !important;
+            height: 180px !important;
           }
         }
       `}</style>

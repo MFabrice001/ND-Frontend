@@ -246,7 +246,7 @@ const Blog = () => {
           {selectedArticle.content}
         </div>
 
-        <div style={{ padding: '0 3rem 3rem', display: 'flex', justifyContent: 'flex-end' }}>
+        <div style={{ padding: '0 clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem)', display: 'flex', justifyContent: 'flex-end' }}>
           <button
             className="btn btn-dark"
             onClick={() => setSelectedArticle(null)}

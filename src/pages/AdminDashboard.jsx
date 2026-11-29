@@ -21,9 +21,16 @@ import { Menu, Mail, LayoutDashboard, FolderKanban, Users, FileText, HelpCircle,
 const AdminDashboard = () => {
 
   const [activeTab, setActiveTab] = useState('dashboard');
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(() => typeof window !== 'undefined' ? window.innerWidth > 768 : true);
   const [token, setToken] = useState(localStorage.getItem('token'));
   const navigate = useNavigate();
+
+  const handleTabSelect = (tab) => {
+    setActiveTab(tab);
+    if (typeof window !== 'undefined' && window.innerWidth <= 768) {
+      setIsSidebarOpen(false);
+    }
+  };
 
 
 
@@ -67,15 +74,18 @@ const AdminDashboard = () => {
     <div className="admin-page">
       <div className="orbit-glow-bg"></div>
       <div className="admin-sidebar" style={{ width: isSidebarOpen ? '250px' : '70px', transition: 'width 0.25s ease' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2.5rem' }}>
-          {isSidebarOpen && (
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-              <div style={{ color: '#38BDF8' }}><Menu size={24} /></div>
-              <h2 style={{ color: 'white', margin: 0, fontSize: '1.35rem', fontWeight: '700' }}>NTD Admin</h2>
-            </div>
-          )}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: isSidebarOpen ? '2.5rem' : '0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            {isSidebarOpen && (
+              <>
+                <div style={{ color: '#38BDF8' }}><Menu size={24} /></div>
+                <h2 style={{ color: 'white', margin: 0, fontSize: '1.35rem', fontWeight: '700' }}>NTD Admin</h2>
+              </>
+            )}
+          </div>
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+            aria-label="Toggle admin sidebar"
             style={{ background: 'none', border: 'none', color: '#879A91', cursor: 'pointer', padding: '0.5rem', margin: isSidebarOpen ? '0' : '0 auto' }}
           >
             <Menu size={22} />
@@ -92,7 +102,7 @@ const AdminDashboard = () => {
               <div style={{ marginBottom: '1.5rem' }}>
                 <div style={{ color: '#64748b', fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem', paddingLeft: '0.75rem' }}>Overview</div>
                 <ul className="admin-nav" style={{ gap: '0.25rem' }}>
-                  <li className={activeTab === 'dashboard' ? 'active' : ''} onClick={() => setActiveTab('dashboard')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'dashboard' ? 'active' : ''} onClick={() => handleTabSelect('dashboard')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <LayoutDashboard size={18} /> <span>Dashboard</span>
                   </li>
                 </ul>
@@ -102,13 +112,13 @@ const AdminDashboard = () => {
               <div style={{ marginBottom: '1.5rem' }}>
                 <div style={{ color: '#64748b', fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem', paddingLeft: '0.75rem' }}>Apps</div>
                 <ul className="admin-nav" style={{ gap: '0.25rem' }}>
-                  <li className={activeTab === 'services' ? 'active' : ''} onClick={() => setActiveTab('services')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'services' ? 'active' : ''} onClick={() => handleTabSelect('services')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <Layers size={18} /> <span>Services</span>
                   </li>
-                  <li className={activeTab === 'projects' ? 'active' : ''} onClick={() => setActiveTab('projects')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'projects' ? 'active' : ''} onClick={() => handleTabSelect('projects')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <FolderKanban size={18} /> <span>Projects</span>
                   </li>
-                  <li className={activeTab === 'blogs' ? 'active' : ''} onClick={() => setActiveTab('blogs')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'blogs' ? 'active' : ''} onClick={() => handleTabSelect('blogs')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <FileText size={18} /> <span>Blogs</span>
                   </li>
                 </ul>
@@ -118,21 +128,21 @@ const AdminDashboard = () => {
               <div style={{ marginBottom: '1.5rem' }}>
                 <div style={{ color: '#64748b', fontSize: '10px', fontWeight: '600', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '0.5rem', paddingLeft: '0.75rem' }}>Settings</div>
                 <ul className="admin-nav" style={{ gap: '0.25rem' }}>
-                  <li className={activeTab === 'messages' ? 'active' : ''} onClick={() => setActiveTab('messages')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <li className={activeTab === 'messages' ? 'active' : ''} onClick={() => handleTabSelect('messages')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                       <Mail size={18} /> <span>Contact Messages</span>
                     </div>
                   </li>
-                  <li className={activeTab === 'team' ? 'active' : ''} onClick={() => setActiveTab('team')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'team' ? 'active' : ''} onClick={() => handleTabSelect('team')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <Users size={18} /> <span>Team Members</span>
                   </li>
-                  <li className={activeTab === 'faqs' ? 'active' : ''} onClick={() => setActiveTab('faqs')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'faqs' ? 'active' : ''} onClick={() => handleTabSelect('faqs')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <HelpCircle size={18} /> <span>FAQs</span>
                   </li>
-                  <li className={activeTab === 'reports' ? 'active' : ''} onClick={() => setActiveTab('reports')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'reports' ? 'active' : ''} onClick={() => handleTabSelect('reports')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <BarChart2 size={18} /> <span>Reports</span>
                   </li>
-                  <li className={activeTab === 'profile' ? 'active' : ''} onClick={() => setActiveTab('profile')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                  <li className={activeTab === 'profile' ? 'active' : ''} onClick={() => handleTabSelect('profile')} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
                     <Settings size={18} /> <span>Profile</span>
                   </li>
                 </ul>

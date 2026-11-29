@@ -171,8 +171,8 @@ const AboutUs = () => {
         >
           <motion.div variants={fadeInUp}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-              <ShieldCheck size={32} color="var(--color-primary)" />
-              <h3 style={{ fontSize: '2rem', fontWeight: '800', color: '#FFFFFF' }}>Quality Policy & HSE</h3>
+              <ShieldCheck size={32} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+              <h3 style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', fontWeight: '800', color: '#FFFFFF' }}>Quality Policy & HSE</h3>
             </div>
             <div style={{ marginBottom: '2rem' }}>
               <h4 style={{ fontSize: '1.2rem', fontWeight: '700', color: '#CBD5E1', marginBottom: '0.8rem' }}>Quality Policy</h4>
@@ -191,8 +191,8 @@ const AboutUs = () => {
           <motion.div variants={fadeInUp}>
             <div style={{ marginBottom: '4rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-                <Leaf size={32} color="var(--color-primary)" />
-                <h3 style={{ fontSize: '2rem', fontWeight: '800', color: '#FFFFFF' }}>Sustainability</h3>
+                <Leaf size={32} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+                <h3 style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', fontWeight: '800', color: '#FFFFFF' }}>Sustainability</h3>
               </div>
               <p style={{ color: '#94A3B8', lineHeight: '1.8' }}>
                 As part of our commitment to environmental conservation, we integrate sustainable construction methods, prioritize eco-friendly materials, optimize energy efficiency, and properly manage construction waste.
@@ -200,8 +200,8 @@ const AboutUs = () => {
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-                <Activity size={32} color="var(--color-primary)" />
-                <h3 style={{ fontSize: '2rem', fontWeight: '800', color: '#FFFFFF' }}>Our Commitment</h3>
+                <Activity size={32} color="var(--color-primary)" style={{ flexShrink: 0 }} />
+                <h3 style={{ fontSize: 'clamp(1.4rem, 4vw, 2rem)', fontWeight: '800', color: '#FFFFFF' }}>Our Commitment</h3>
               </div>
               <p style={{ color: '#94A3B8', lineHeight: '1.8' }}>
                 NTD BUILD & DESIGN SOLUTION Ltd remains steadfast in our mission to build structures that inspire, endure, and positively impact communities. We look forward to partnering with you to bring your construction vision to life.

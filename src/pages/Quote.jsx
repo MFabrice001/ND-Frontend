@@ -63,8 +63,8 @@ const Quote = () => {
   if (submitted) {
     return (
       <div className="page-container" style={{ background: '#f8fafc', display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
-        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem 2rem' }}>
-          <div style={{ textAlign: 'center', background: 'white', padding: '4rem', borderRadius: '24px', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.1)', maxWidth: '600px' }}>
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'clamp(2rem, 5vw, 4rem) 5%' }}>
+          <div style={{ textAlign: 'center', background: 'white', padding: 'clamp(1.75rem, 5vw, 4rem)', borderRadius: '24px', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.1)', maxWidth: '600px', width: '100%' }}>
             <CheckCircle size={64} style={{ color: '#10b981', margin: '0 auto 1.5rem auto' }} />
             <h2 style={{ fontSize: '2rem', marginBottom: '1rem', color: '#0f172a' }}>Request Received</h2>
             <p style={{ color: '#64748b', fontSize: '1.1rem', marginBottom: '2rem', lineHeight: '1.6' }}>
@@ -92,27 +92,27 @@ const Quote = () => {
         </p>
       </div>
       
-      <div style={{ maxWidth: '800px', margin: '4rem auto', padding: '0 2rem' }}>
-        <div style={{ background: 'white', padding: '3rem', borderRadius: '24px', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.1)' }}>
+      <div style={{ maxWidth: '800px', margin: 'clamp(2rem, 5vw, 4rem) auto', padding: '0 5%' }}>
+        <div style={{ background: 'white', padding: 'clamp(1.5rem, 4vw, 3rem)', borderRadius: '24px', boxShadow: '0 10px 40px -10px rgba(0,0,0,0.1)' }}>
           <form style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }} onSubmit={handleSubmit}>
             
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: '250px' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#334155' }}>First Name *</label>
                 <input type="text" name="firstName" value={formData.firstName} onChange={handleChange} required style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
               </div>
-              <div style={{ flex: 1, minWidth: '250px' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#334155' }}>Last Name / Company</label>
                 <input type="text" name="lastName" value={formData.lastName} onChange={handleChange} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
               </div>
             </div>
 
             <div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>
-              <div style={{ flex: 1, minWidth: '250px' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#334155' }}>Email Address *</label>
                 <input type="email" name="email" value={formData.email} onChange={handleChange} required style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
               </div>
-              <div style={{ flex: 1, minWidth: '250px' }}>
+              <div style={{ flex: 1, minWidth: 'min(100%, 220px)' }}>
                 <label style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600', color: '#334155' }}>Phone Number</label>
                 <input type="tel" name="number" value={formData.number} onChange={handleChange} style={{ width: '100%', padding: '0.75rem', borderRadius: '8px', border: '1px solid #cbd5e1' }} />
               </div>
