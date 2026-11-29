@@ -58,7 +58,7 @@ const AdminMessages = ({ token }) => {
 
   return (
     <div className="admin-section-container" style={{ padding: '0' }}>
-      <div className="admin-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+      <div className="admin-section-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem', marginBottom: '1.5rem' }}>
         <div>
           <h2 style={{ fontSize: '1.75rem', fontWeight: 800, color: '#e7e9eeff', margin: 0 }}>Contact Us Messages</h2>
           <p style={{ color: '#64748b', margin: '0.25rem 0 0', fontSize: '0.95rem' }}>
@@ -89,23 +89,24 @@ const AdminMessages = ({ token }) => {
           {messages.map((msg) => (
             <div
               key={msg.id}
+              className="admin-msg-card"
               style={{
                 background: 'white',
                 border: '1px solid var(--orbit-border)',
                 borderRadius: '8px',
-                padding: '0.75rem 1rem',
+                padding: '0.85rem 1rem',
                 display: 'flex',
                 alignItems: 'flex-start',
                 gap: '1.5rem',
                 boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)'
               }}
             >
-              <div style={{ flex: '0 0 220px', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
+              <div className="admin-msg-sender" style={{ flex: '0 0 220px', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 <strong style={{ fontSize: '0.9rem', color: '#0f172a', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <User size={14} color="#3b82f6" /> {msg.firstName} {msg.lastName}
                 </strong>
-                <div style={{ fontSize: '0.8rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                  <Mail size={12} /> {msg.email}
+                <div style={{ fontSize: '0.8rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.4rem', wordBreak: 'break-word' }}>
+                  <Mail size={12} style={{ flexShrink: 0 }} /> {msg.email}
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                   <Phone size={12} /> {msg.number}
@@ -115,7 +116,7 @@ const AdminMessages = ({ token }) => {
                 </div>
               </div>
 
-              <div style={{ flex: '1', minWidth: 0, paddingLeft: '1.5rem', borderLeft: '2px solid #e2e8f0' }}>
+              <div className="admin-msg-body" style={{ flex: '1', minWidth: 0, paddingLeft: '1.5rem', borderLeft: '2px solid #e2e8f0' }}>
                 {msg.subject && (
                   <div style={{ fontWeight: '700', color: '#1e293b', fontSize: '0.85rem', marginBottom: '0.35rem' }}>
                     {msg.subject}

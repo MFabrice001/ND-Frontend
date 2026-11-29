@@ -167,7 +167,7 @@ const AdminBlogs = ({ token }) => {
           </div>
 
           <form onSubmit={handleSubmit}>
-            <div style={{display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1.5rem', marginBottom: '1.5rem'}}>
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: '1.5rem', marginBottom: '1.5rem'}}>
               <div>
                 <label style={{display: 'block', fontWeight: '700', marginBottom: '0.5rem', color: '#0f172a', fontSize: '0.9rem'}}>
                   Article Title *
@@ -237,7 +237,7 @@ const AdminBlogs = ({ token }) => {
               />
             </div>
 
-            <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '2rem'}}>
+            <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '1.5rem', marginBottom: '2rem'}}>
               {/* Feature Image Upload */}
               <div className="admin-media-upload-box" style={{background: '#f8fafc', border: '2px dashed #cbd5e1'}}>
                 <label style={{cursor: 'pointer', display: 'block'}}>

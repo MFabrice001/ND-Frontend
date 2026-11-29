@@ -73,7 +73,27 @@ const AdminDashboard = () => {
 
     <div className="admin-page">
       <div className="orbit-glow-bg"></div>
-      <div className="admin-sidebar" style={{ width: isSidebarOpen ? '250px' : '70px', transition: 'width 0.25s ease' }}>
+
+      {/* Mobile Drawer Backdrop */}
+      {isSidebarOpen && (
+        <div
+          className="admin-sidebar-backdrop"
+          onClick={() => setIsSidebarOpen(false)}
+          style={{
+            display: 'none',
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(4px)',
+            zIndex: 55
+          }}
+        />
+      )}
+
+      <div
+        className={`admin-sidebar ${isSidebarOpen ? 'open' : ''}`}
+        style={{ width: isSidebarOpen ? '250px' : '70px', transition: 'width 0.25s ease, transform 0.25s ease' }}
+      >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: isSidebarOpen ? '2.5rem' : '0' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
             {isSidebarOpen && (
@@ -180,9 +200,29 @@ const AdminDashboard = () => {
 
       <div className="admin-content">
         {/* TOP NAVBAR */}
-        <header className="admin-top-navbar" style={{ justifyContent: 'flex-end' }}>
-          
-          <div className="admin-action-icons">
+        <header className="admin-top-navbar" style={{ justifyContent: 'space-between' }}>
+          <div className="admin-mobile-menu-btn" style={{ display: 'none', alignItems: 'center', gap: '0.65rem' }}>
+            <button
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open admin menu"
+              style={{
+                background: 'rgba(255,255,255,0.06)',
+                border: '1px solid var(--orbit-border)',
+                color: '#f1f5f9',
+                borderRadius: '8px',
+                padding: '0.45rem',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer'
+              }}
+            >
+              <Menu size={20} />
+            </button>
+            <span style={{ color: '#f1f5f9', fontWeight: 700, fontSize: '1.05rem' }}>NTD Admin</span>
+          </div>
+
+          <div className="admin-action-icons" style={{ marginLeft: 'auto' }}>
             <button className="admin-action-btn" title="Fullscreen">
               <Maximize size={20} />
             </button>

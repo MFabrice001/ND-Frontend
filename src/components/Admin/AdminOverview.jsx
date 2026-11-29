@@ -84,8 +84,8 @@ const AdminOverview = ({ token }) => {
   return (
     <div style={{ paddingBottom: '2rem' }}>
       {/* Header Area */}
-      <div className="admin-header" style={{ marginBottom: '2rem' }}>
-        <h1 style={{fontSize: '1.75rem', fontWeight: '700', color: '#f1f5f9', margin: '0 0 0.25rem', letterSpacing: '-0.5px'}}>Dashboard Overview</h1>
+      <div className="admin-header" style={{ marginBottom: '2rem', flexDirection: 'column', alignItems: 'flex-start', gap: '0.25rem' }}>
+        <h1 style={{fontSize: 'clamp(1.35rem, 4vw, 1.75rem)', fontWeight: '700', color: '#f1f5f9', margin: 0, letterSpacing: '-0.5px'}}>Dashboard Overview</h1>
         <p style={{color: '#64748b', margin: 0, fontSize: '0.9rem'}}>Welcome back to your premium command center.</p>
       </div>
 
@@ -213,10 +213,10 @@ const AdminOverview = ({ token }) => {
       </div>
 
       {/* Charts Section */}
-      <div style={{display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '1rem', marginBottom: '1.5rem'}}>
+      <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '1rem', marginBottom: '1.5rem'}}>
         {/* Dual Area Chart: Revenue Overview */}
-        <div className="premium-admin-card" style={{ height: '420px', display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '1rem' }}>
+        <div className="premium-admin-card" style={{ height: '380px', display: 'flex', flexDirection: 'column' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
             <div>
               <h3 style={{fontSize: '1.05rem', color: '#f1f5f9', margin: '0 0 0.25rem'}}>AdSense Revenue</h3>
               <p style={{color: '#64748b', fontSize: '0.85rem', margin: 0}}>Monthly revenue vs expenses</p>
