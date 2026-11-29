@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import Header from './components/Header';
 import Home from './pages/Home';
 import AboutUs from './pages/AboutUs';
@@ -45,6 +45,7 @@ const AppContent = () => {
         <Route path="/quote" element={<Quote />} />
         <Route path="/project/:id" element={<ProjectDetails />} />
         <Route path="/project-details/:id" element={<ProjectDetails />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   );
