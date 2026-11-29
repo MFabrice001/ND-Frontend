@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Eye, Target, CheckCircle2, ShieldCheck, Leaf, Briefcase, Award, Lightbulb, Users, ThumbsUp, Activity } from 'lucide-react';
 import Footer from '../components/Footer';
 import VisionariesSection from '../components/VisionariesSection';
-import heroImage from '../images/co image.jpg';
+import heroImage from '../images/chantiec.jpeg';
 
 const AboutUs = () => {
   useEffect(() => {
@@ -39,10 +39,10 @@ const AboutUs = () => {
 
   return (
     <div style={{ backgroundColor: '#FCF9EE', minHeight: '100vh', paddingTop: '6rem' }}>
-      
+
       {/* Modern Hero Section */}
       <div style={{ padding: '2rem 5%' }}>
-        <motion.div 
+        <motion.div
           initial="hidden" animate="visible" variants={fadeInUp}
           style={{ maxWidth: '1200px', margin: '0 auto', textAlign: 'left', marginBottom: '4rem' }}
         >
@@ -57,7 +57,7 @@ const AboutUs = () => {
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.8 }}
@@ -76,7 +76,7 @@ const AboutUs = () => {
 
       {/* Company Profile Section */}
       <div style={{ padding: 'clamp(3rem, 6vw, 6rem) 5%' }}>
-        <motion.div 
+        <motion.div
           initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}
           style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}
         >
@@ -100,7 +100,7 @@ const AboutUs = () => {
 
       {/* Vision & Mission (2-Column Floating Cards) */}
       <div style={{ padding: '1rem 5% clamp(3rem, 6vw, 6rem)' }}>
-        <motion.div 
+        <motion.div
           initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}
           style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: '2rem' }}
         >
@@ -128,7 +128,7 @@ const AboutUs = () => {
 
       {/* Core Values (3-Column Grid) */}
       <div style={{ padding: 'clamp(3rem, 6vw, 6rem) 5%', background: '#FFFFFF' }}>
-        <motion.div 
+        <motion.div
           initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}
           style={{ maxWidth: '1200px', margin: '0 auto' }}
         >
@@ -143,12 +143,12 @@ const AboutUs = () => {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '1.25rem' }}>
             {coreValues.map((value, idx) => (
-              <motion.div key={idx} variants={fadeInUp} style={{ 
-                background: '#F8FAFC', 
-                padding: '1.25rem 1.75rem', 
-                borderRadius: '16px', 
-                display: 'flex', 
-                alignItems: 'center', 
+              <motion.div key={idx} variants={fadeInUp} style={{
+                background: '#F8FAFC',
+                padding: '1.25rem 1.75rem',
+                borderRadius: '16px',
+                display: 'flex',
+                alignItems: 'center',
                 gap: '1.25rem',
                 boxShadow: '0 4px 15px rgba(0,0,0,0.02)',
                 border: '1px solid #F1F5F9'
@@ -165,7 +165,7 @@ const AboutUs = () => {
 
       {/* Quality, HSE, Sustainability & Commitment (Dark Block) */}
       <div style={{ padding: 'clamp(4rem, 8vw, 8rem) 5%', backgroundColor: '#0F172A', color: '#FFFFFF' }}>
-        <motion.div 
+        <motion.div
           initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={staggerContainer}
           style={{ maxWidth: '1200px', margin: '0 auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '3rem' }}
         >
