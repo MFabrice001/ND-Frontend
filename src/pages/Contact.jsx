@@ -40,17 +40,27 @@ const Contact = () => {
 
   return (
     <>
+      <style>{`
+        .contact-hero {
+          position: relative;
+          padding: 8rem 5% 5rem;
+          text-align: center;
+          color: white;
+          overflow: hidden;
+          background-size: cover;
+          background-position: center;
+          background-repeat: no-repeat;
+        }
+        @media (max-width: 768px) {
+          .contact-hero {
+            padding: 7rem 5% 3.5rem !important;
+          }
+        }
+      `}</style>
+
       {/* Hero Section */}
-      <section style={{
-        position: 'relative',
-        padding: '8rem 0 5rem 0',
-        textAlign: 'center',
-        color: 'white',
-        overflow: 'hidden',
-        backgroundImage: `url(${heroBg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundRepeat: 'no-repeat'
+      <section className="contact-hero" style={{
+        backgroundImage: `url(${heroBg})`
       }}>
         {/* Overlays */}
         <div style={{ position: 'absolute', inset: 0, backgroundColor: 'var(--color-primary)', opacity: 0.3 }}></div>
