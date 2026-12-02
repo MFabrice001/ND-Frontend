@@ -15,6 +15,7 @@ const Contact = () => {
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -24,17 +25,30 @@ const Contact = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
+    setSubmitError('');
     try {
-      await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/public/contact-messages`, {
+      const response = await fetch(`${import.meta.env.VITE_API_URL || 'http://localhost:8080'}/api/public/contact-messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
       });
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+      setFormData({
+        firstName: '',
+        lastName: '',
+        email: '',
+        number: '',
+        subject: '',
+        message: ''
+      });
+      setSubmitted(true);
     } catch (err) {
       console.error('Failed to submit message:', err);
+      setSubmitError('Failed to send your message. Please try again.');
     } finally {
       setSubmitting(false);
-      setSubmitted(true);
     }
   };
 
@@ -120,6 +134,12 @@ const Contact = () => {
                   <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: '600', color: '#0f172a', marginBottom: '0.5rem' }}>Message *</label>
                   <textarea name="message" placeholder="Type your message here..." required value={formData.message} onChange={handleChange} rows="5" style={{ width: '100%', padding: '0.75rem 1rem', border: '1px solid #e2e8f0', borderRadius: '8px', background: '#fff', resize: 'vertical', fontSize: '1rem', outline: 'none' }} />
                 </div>
+
+                {submitError && (
+                  <div style={{ color: '#dc2626', background: '#fef2f2', border: '1px solid #fecaca', padding: '0.75rem 1rem', borderRadius: '8px', fontSize: '0.9rem' }}>
+                    {submitError}
+                  </div>
+                )}
 
                 <button type="submit" disabled={submitting} style={{ background: 'var(--color-primary)', color: 'white', padding: '1rem', borderRadius: '8px', fontWeight: '600', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyItems: 'center', justifyContent: 'center', gap: '0.5rem', fontSize: '1rem', transition: 'all 0.2s ease' }}>
                   {submitting ? 'Sending...' : 'Send Message'}
