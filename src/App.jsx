@@ -28,6 +28,15 @@ const AppContent = () => {
   }, []);
   const hideHeaderRoutes = ['/login', '/admin'];
   const shouldHideHeader = hideHeaderRoutes.includes(location.pathname);
+  const isExcludedAdRoute = location.pathname.startsWith('/admin') || location.pathname.startsWith('/login');
+
+  useEffect(() => {
+    window.adsbygoogle = window.adsbygoogle || [];
+    window.adsbygoogle.pauseAdRequests = isExcludedAdRoute ? 1 : 0;
+    if (isExcludedAdRoute) {
+      document.querySelectorAll('.google-auto-placed, ins.adsbygoogle').forEach((el) => el.remove());
+    }
+  }, [isExcludedAdRoute]);
 
   return (
     <>

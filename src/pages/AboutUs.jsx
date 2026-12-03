@@ -50,7 +50,7 @@ const AboutUs = () => {
             About us
           </span>
           <h1 style={{ fontSize: 'clamp(28px, 6vw, 42px)', fontWeight: '900', color: '#0F172A', marginTop: '1rem', lineHeight: '1.2' }}>
-            Building <span style={{ color: 'var(--color-primary)' }}>&</span> Design Solutions
+            NTD Building <span style={{ color: 'var(--color-primary)' }}>&</span> Design Solutions
           </h1>
           <p style={{ color: '#475569', fontSize: '16px', maxWidth: '800px', margin: '1.5rem 0 0', lineHeight: '1.6' }}>
             Delivering innovative, sustainable, and high-quality construction solutions across Rwanda.
